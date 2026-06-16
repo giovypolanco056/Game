@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta 4 Online</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- LOBBY -->
+  <section id="lobby" class="screen">
+    <h1>Conecta 4 <span class="accent">Online</span></h1>
+
+    <div class="card">
+      <h2>Tu ID de Jugador</h2>
+      <p class="hint">Comparte este código con tu amigo para que se conecte.</p>
+      <div class="id-box">
+        <input type="text" id="myIdInput" readonly value="Generando...">
+        <button id="copyIdBtn" class="btn secondary">Copiar</button>
+      </div>
+    </div>
+
+    <div class="divider"><span>O</span></div>
+
+    <div class="card">
+      <h2>Conectarse a un amigo</h2>
+      <p class="hint">Pega aquí el ID que te enviaron.</p>
+      <div class="id-box">
+        <input type="text" id="friendIdInput" placeholder="ID del anfitrión...">
+        <button id="connectBtn" class="btn primary">Conectarse</button>
+      </div>
+    </div>
+
+    <p id="statusMsg" class="status"></p>
+  </section>
+
+  <!-- TABLERO DE JUEGO -->
+  <section id="gameScreen" class="screen hidden">
+    <div class="game-header">
+      <h1>Conecta 4</h1>
+      <div id="turnIndicator" class="turn-indicator"></div>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div id="resultBanner" class="result-banner hidden">
+      <p id="resultText"></p>
+      <button id="restartBtn" class="btn primary">Jugar de nuevo</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
